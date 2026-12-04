@@ -1,6 +1,6 @@
 # Guideline v0 — Nhóm `<TEAM>`
 
-Cơ sở: Guideline Road v2.0 · QCVN 41. Người giữ: _(Guideline owner)_ · Ngày: _(điền)_
+Cơ sở: Guideline Road v2.0 · QCVN 41. Người giữ: D (vòng 1) · Ngày: _(điền)_
 
 ## 1. Lớp nhãn được chọn (4–5 lớp) và lý do
 

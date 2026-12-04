@@ -1,0 +1,9 @@
+# Dữ liệu lớp và ảnh minh hoạ chứa thông tin cá nhân
+/raw/*
+!/raw/.gitkeep
+/frames/*
+!/frames/.gitkeep
+/prelabel_out/
+contact_sheet*.jpg
+contact_sheet*.jpeg
+contact_sheet*.png

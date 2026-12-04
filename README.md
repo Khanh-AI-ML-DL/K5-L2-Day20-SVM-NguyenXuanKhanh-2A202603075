@@ -21,7 +21,16 @@ Vì vậy repo này:
 
 ## Thành viên và vai trò
 
-Xem [`docs/team_roles.md`](docs/team_roles.md). Round 2 đổi vai.
+**[Mở bảng phân công 4 người, lịch làm việc và danh sách kiểm trước khi nộp](docs/team_roles.md)**
+
+| Người | Vòng 1 | Vòng 2 | Clip kiểm chéo (15 nhãn/người) |
+|---|---|---|---|
+| A · Nguyễn Xuân Khánh | Dữ liệu, c01–c05 | Reviewer, team-gold, quyết định | c06, c07 |
+| B | CVAT, c01–c02 và c06–c08 | Giữ guideline, đo IAA và tổng hợp QC | c03, c04 |
+| C | Reviewer, c09 | Sửa bản ann1 của c01 và c02 | c05, c10 |
+| D | Guideline, form, c10 | Sửa bản ann2 của c01 và c02, nộp bài | c08, c09 |
+
+Điền tên và MSV của B, C, D trong bảng phân công. Đặt mã nhóm thay cho `<TEAM>` khi đặt tên file. Dự kiến dùng c01 và c02 làm hai clip chung sau khi xác nhận loại cảnh.
 
 ## Cấu trúc repo
 
@@ -46,7 +55,7 @@ Xem [`docs/team_roles.md`](docs/team_roles.md). Round 2 đổi vai.
 │   ├── qc2_sheet.csv
 │   ├── decision.md
 │   ├── present_outline.md       # nội dung 5 slide → xuất present.pdf
-│   └── cvat_export/             # file CVAT for video 1.1 (.xml)
+│   └── cvat_export/             # XML theo v0/, v1/ và team-gold/
 ├── raw/                         # video gốc (KHÔNG commit)
 └── frames/                      # frames/cXX/ (KHÔNG commit)
 ```
@@ -56,6 +65,8 @@ Script chính thức của lớp (`make_clips`, `check_dataset`, `prelabel_accep
 `scripts/` ở đây là bản dự phòng/bổ sung; **số liệu nộp nên chạy bằng script của lớp**.
 
 ## Cài đặt
+
+Trên Windows, mở PowerShell tại thư mục dự án. Kiểm tra bằng `python --version` và `ffmpeg -version`. Dùng `python` thay cho `python3` trong lệnh bên dưới nếu máy dùng lệnh `python`. Script `cut_frames.py` chỉ cắt ảnh. A dùng thêm `make_clips` của lớp để tạo contact sheet nếu có.
 
 ```bash
 # macOS
@@ -72,7 +83,7 @@ ffmpeg -version
 | 09:40–10:05 | **0** Thu thập | Lọc 10 video, cắt 10 × 20 frame, điền nguồn, tạo task CVAT. **Coach kiểm 10:05** | `sources.csv`, `frames/`, `contact_sheet.jpg` |
 | 10:05–10:20 | **1** Guideline v0 | Chọn 4–5 lớp + lý do, viết 1 trang, gán thử 3 frame | `guideline_v0`, `edge_cases.csv` (≥ 3 dòng) |
 | 10:20–10:35 | **2** Pre-label | Chạy model trên 1 clip, đếm giữ / sửa / xoá / bỏ sót | `prelabel_report.md` |
-| 10:35–11:05 | **3** Round 1 | Mỗi người gán độc lập 2 overlap clip + clip riêng | `cvat_export/*.xml` |
+| 10:35–11:05 | **3** Round 1 | A và B gán độc lập c01, c02 rồi mỗi người 3 clip riêng. C gán c09, D gán c10 | `cvat_export/v0/*.xml` |
 | 11:05–11:20 | **4** Đồng thuận v0 | F1, độ lệch vạch, kappa, ID switch, flicker | `iaa_report.md` (v0) |
 | 11:30–11:50 | **5** Bất đồng + form | Phân loại A–D, ≥ 5 ca, ≥ 3 form, guideline v1 | `edge_cases.csv`, `changelog.md`, `guideline_v1` |
 | 11:50–12:10 | **6** Round 2 + QC | Đổi vai, đo lại v1, Phiếu QC 2 (≥ 60 nhãn), quyết định | `iaa_report.md` (v1), `qc2_sheet.csv`, `decision.md` |
@@ -121,7 +132,7 @@ python3 scripts/prelabel_sam3.py --clip frames/c03 --prompts "road" "traffic lig
 
 - Video: `raw/v01.mp4` … `raw/v10.mp4`
 - Frame: `frames/c01/<TEAM>_c01_001.jpg` … `_020.jpg`
-- CVAT task: `<TEAM>_c01` (clip riêng); overlap: `<TEAM>_c01_ann1`, `<TEAM>_c01_ann2`…
+- CVAT task: `<TEAM>_c01` (clip riêng); overlap: `<TEAM>_c01_ann1`, `<TEAM>_c01_ann2`
 - Export: `<TEAM>_c01_ann1.xml` (CVAT for video 1.1); team-gold: `<TEAM>_c01_gold.xml`
 
 ## Quyết định (điền cuối buổi)
