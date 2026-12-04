@@ -1,0 +1,11 @@
+[project]
+name = "lab20-svm"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "cvat-sdk>=2.84.0",
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
+    "scipy>=1.18.1",
+]

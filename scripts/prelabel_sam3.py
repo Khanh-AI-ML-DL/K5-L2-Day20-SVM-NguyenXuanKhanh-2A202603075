@@ -9,7 +9,6 @@ Ví dụ:
     python3 prelabel_sam3.py --clip frames/c03 --prompts "road" "traffic light" "traffic sign"
 
 Xuất: prelabel_out/<tên clip>/predictions.json  và  ảnh overlay mỗi frame.
-Lưu ý: ảnh overlay chứa cảnh thật => không commit (đã chặn trong .gitignore).
 Đã kiểm cú pháp, CHƯA chạy thử trên GPU/MPS thật; nếu API khác phiên bản transformers
 của bạn, xem docs "Sam3Model" của Hugging Face.
 """
