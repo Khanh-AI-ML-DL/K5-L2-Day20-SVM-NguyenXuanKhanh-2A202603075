@@ -7,7 +7,7 @@
 |---|---|
 | **Trưởng nhóm** | Nguyễn Xuân Khánh |
 | **Mã sinh viên** | 2A202603075 |
-| **Tên nhóm** | `<TEAM>` (điền) |
+| **Tên nhóm** | `Team 45` |
 | **Guideline** | Road v2.0 → guideline nhóm v0 → v1 |
 
 ## ⚠️ Quyền riêng tư (đọc trước khi push)
@@ -26,9 +26,9 @@ Vì vậy repo này:
 | Người | Vòng 1 | Vòng 2 | Clip kiểm chéo (15 nhãn/người) |
 |---|---|---|---|
 | A · Nguyễn Xuân Khánh | Dữ liệu, c01–c05 | Reviewer, team-gold, quyết định | c06, c07 |
-| B | CVAT, c01–c02 và c06–c08 | Giữ guideline, đo IAA và tổng hợp QC | c03, c04 |
-| C | Reviewer, c09 | Sửa bản ann1 của c01 và c02 | c05, c10 |
-| D | Guideline, form, c10 | Sửa bản ann2 của c01 và c02, nộp bài | c08, c09 |
+| B · Trương Thành Đức | CVAT, c01–c02 và c06–c08 | Giữ guideline, đo IAA và tổng hợp QC | c03, c04 |
+| C · Huỳnh Nhật Quang | Reviewer, c09 | Sửa bản ann1 của c01 và c02 | c05, c10 |
+| D · Võ Khắc Xuân Nguyên | Guideline, form, c10 | Sửa bản ann2 của c01 và c02, nộp bài | c08, c09 |
 
 Điền tên và MSV của B, C, D trong bảng phân công. Đặt mã nhóm thay cho `<TEAM>` khi đặt tên file. Dự kiến dùng c01 và c02 làm hai clip chung sau khi xác nhận loại cảnh.
 
