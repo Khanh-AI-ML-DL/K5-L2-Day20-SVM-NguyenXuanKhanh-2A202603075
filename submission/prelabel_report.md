@@ -7,7 +7,7 @@
 | drivable, traffic_light, traffic_sign, crosswalk | SAM3 (`facebook/sam3`, Hugging Face transformers) | text prompt `road`, `traffic light`, `traffic sign`, `crosswalk`, ngưỡng 0,5, chạy từng frame (`scripts/prelabel_sam3.py`) | SAM3 không tự biết lớp CVAT, không cho màu đèn hay nhóm biển Việt Nam, không tự nối track. Kết quả ghi ở `prelabel_out/cXX_tracks.xml` |
 
 - Clip thử để đánh giá: **c03** (clip riêng, giao lộ có đèn), 72 track, 20 frame.
-- Bước sửa: `code/clean_tracks.py` áp 4 quy tắc, mỗi quy tắc đều đếm số lần áp dụng:
+- Bước sửa: `scripts/clean_tracks.py` áp 4 quy tắc, mỗi quy tắc đều đếm số lần áp dụng:
   - **D1** xoá `traffic_sign` trùng khung với `traffic_light` (IoU ≥ 0,5).
   - **M1** nối hai track cùng lớp cách nhau ≤ 3 frame khi hai khung nối gần nhau.
   - **D2** xoá track còn dưới 3 frame sau khi nối, trừ khi chạm mép ảnh.
@@ -52,4 +52,4 @@ Một lỗi cấu trúc ngoài 3 chỗ trên: c03 có 14 track `crosswalk` cho c
 - Chỉ c03 được xem bằng mắt (frame 0, 1, 3, 5, 7, 9, 10, 12, 19). Số liệu c01, c02, c04, c05 là kết quả của quy tắc code, chưa kiểm hình ảnh. Với các clip đó, `drivable` và `crosswalk` được tính là "giữ" mà chưa xem lại.
 - Số bỏ sót chỉ đếm được các chỗ nhìn thấy trực tiếp (≥ 1 ở c03). Chưa có số bỏ sót đầy đủ cho `traffic_light`.
 - Thuộc tính `color` của đèn và `sign_group` của biển do heuristic màu HSV điền tự động; ở c01–c05 phần lớn đèn ra `unknown`. Các thuộc tính này cần người điền lại trong CVAT trước khi đo kappa.
-- Dùng `code/clean_tracks.py` rồi nhập vào CVAT để người gán nhãn xem lại: bước này chưa thay thế việc kiểm từng track ở Round 1.
+- Dùng `scripts/clean_tracks.py` rồi nhập vào CVAT để người gán nhãn xem lại: bước này chưa thay thế việc kiểm từng track ở Round 1.

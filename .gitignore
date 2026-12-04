@@ -7,3 +7,5 @@
 contact_sheet*.jpg
 contact_sheet*.jpeg
 contact_sheet*.png
+.DS_Store
+__pycache__/
