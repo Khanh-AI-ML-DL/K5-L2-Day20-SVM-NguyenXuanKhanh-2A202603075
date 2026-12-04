@@ -1,0 +1,102 @@
+ann1: submission/cvat_export/v1/team45_c01_ann1.zip  (19 track, 228 hình)
+ann2: submission/cvat_export/v1/team45_c01_ann2.zip  (15 track, 201 hình)
+
+| Lớp | ann1 | ann2 | Khớp (TP) | Chỉ ann1 (FN) | Chỉ ann2 (FP) | F1 |
+|---|---|---|---|---|---|---|
+| crosswalk | 11 | 9 | 5 | 6 | 4 | 0.500 |
+| drivable | 20 | 20 | 20 | 0 | 0 | 1.000 |
+| traffic_light | 135 | 119 | 117 | 18 | 2 | 0.921 |
+| traffic_sign | 62 | 53 | 47 | 15 | 6 | 0.817 |
+| **Tổng** | 228 | 201 | 189 | 39 | 12 | 0.881 |
+
+| Lớp | Thuộc tính | Số cặp | Đồng ý (%) | Cohen's kappa |
+|---|---|---|---|---|
+| crosswalk | occluded | 5 | 100.0 | không xác định (1 giá trị duy nhất) |
+| drivable | occluded | 20 | 100.0 | không xác định (1 giá trị duy nhất) |
+| traffic_light | color | 117 | 96.6 | 0.928 |
+| traffic_light | occluded | 117 | 97.4 | 0.000 |
+| traffic_sign | occluded | 47 | 100.0 | không xác định (1 giá trị duy nhất) |
+| traffic_sign | sign_group | 47 | 55.3 | 0.382 |
+
+ID switch (ann1 -> ann2): 1 · (ann2 -> ann1): 2
+Flicker ann1: occluded=0, color=0, sign_group=0
+Flicker ann2: occluded=0, color=0, sign_group=0
+
+3 chỗ đồng thuận thấp nhất:
+  - traffic_light.occluded: 0.000
+  - traffic_sign.sign_group: 0.382
+  - F1 crosswalk: 0.500
+
+Frame lệch nhiều nhất theo lớp (frame: số hình không khớp):
+  crosswalk: f012:2, f013:2, f014:2
+  drivable: 
+  traffic_light: f003:3, f009:2, f010:2
+  traffic_sign: f003:5, f001:4, f002:3
+
+------------------------------------------------------------
+
+ann1: submission/cvat_export/v1/team45_c02_ann1.zip  (18 track, 269 hình)
+ann2: submission/cvat_export/v1/team45_c02_ann2.zip  (11 track, 220 hình)
+
+| Lớp | ann1 | ann2 | Khớp (TP) | Chỉ ann1 (FN) | Chỉ ann2 (FP) | F1 |
+|---|---|---|---|---|---|---|
+| crosswalk | 15 | 0 | 0 | 15 | 0 | 0.000 |
+| drivable | 20 | 20 | 20 | 0 | 0 | 1.000 |
+| traffic_light | 154 | 160 | 101 | 53 | 59 | 0.643 |
+| traffic_sign | 80 | 40 | 40 | 40 | 0 | 0.667 |
+| **Tổng** | 269 | 220 | 161 | 108 | 59 | 0.658 |
+
+| Lớp | Thuộc tính | Số cặp | Đồng ý (%) | Cohen's kappa |
+|---|---|---|---|---|
+| drivable | occluded | 20 | 0.0 | 0.000 |
+| traffic_light | color | 101 | 53.5 | 0.397 |
+| traffic_light | occluded | 101 | 100.0 | không xác định (1 giá trị duy nhất) |
+| traffic_sign | occluded | 40 | 100.0 | không xác định (1 giá trị duy nhất) |
+| traffic_sign | sign_group | 40 | 100.0 | 1.000 |
+
+ID switch (ann1 -> ann2): 0 · (ann2 -> ann1): 0
+Flicker ann1: occluded=0, color=0, sign_group=0
+Flicker ann2: occluded=0, color=0, sign_group=0
+
+3 chỗ đồng thuận thấp nhất:
+  - F1 crosswalk: 0.000
+  - drivable.occluded: 0.000
+  - traffic_light.color: 0.397
+
+Frame lệch nhiều nhất theo lớp (frame: số hình không khớp):
+  crosswalk: f001:1, f002:1, f003:1
+  drivable: 
+  traffic_light: f007:12, f002:9, f009:9
+  traffic_sign: f009:3, f010:3, f011:3
+
+============================================================
+
+=== TỔNG HỢP (2 clip) ===
+ann1 tổng: 37 track, 497 hình
+ann2 tổng: 26 track, 421 hình
+
+| Lớp | ann1 | ann2 | Khớp (TP) | Chỉ ann1 (FN) | Chỉ ann2 (FP) | F1 |
+|---|---|---|---|---|---|---|
+| crosswalk | 26 | 9 | 5 | 21 | 4 | 0.286 |
+| drivable | 40 | 40 | 40 | 0 | 0 | 1.000 |
+| traffic_light | 289 | 279 | 218 | 71 | 61 | 0.768 |
+| traffic_sign | 142 | 93 | 87 | 55 | 6 | 0.740 |
+| **Tổng** | 497 | 421 | 350 | 147 | 71 | 0.763 |
+
+| Lớp | Thuộc tính | Số cặp | Đồng ý (%) | Cohen's kappa |
+|---|---|---|---|---|
+| crosswalk | occluded | 5 | 100.0 | không xác định (1 giá trị duy nhất) |
+| drivable | occluded | 40 | 50.0 | 0.000 |
+| traffic_light | color | 218 | 76.6 | 0.663 |
+| traffic_light | occluded | 218 | 98.6 | 0.000 |
+| traffic_sign | occluded | 87 | 100.0 | không xác định (1 giá trị duy nhất) |
+| traffic_sign | sign_group | 87 | 75.9 | 0.611 |
+
+ID switch (ann1 -> ann2): 1 · (ann2 -> ann1): 2
+Flicker ann1: occluded=0, color=0, sign_group=0
+Flicker ann2: occluded=0, color=0, sign_group=0
+
+3 chỗ đồng thuận thấp nhất:
+  - drivable.occluded: 0.000
+  - traffic_light.occluded: 0.000
+  - F1 crosswalk: 0.286

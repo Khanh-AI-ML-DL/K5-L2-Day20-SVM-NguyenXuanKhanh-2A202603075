@@ -9,3 +9,8 @@ contact_sheet*.jpeg
 contact_sheet*.png
 .DS_Store
 __pycache__/
+
+# Môi trường ảo Python
+venv/
+.venv/
+*.pyc
