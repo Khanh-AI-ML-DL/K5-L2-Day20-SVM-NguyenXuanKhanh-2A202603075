@@ -1,36 +1,31 @@
-# Guideline v0 — Nhóm `<TEAM>`
+# Guideline v0 · Nhóm 45 · Road v2.0 · Ngày 04/12/2026
 
-Cơ sở: Guideline Road v2.0 · QCVN 41. Người giữ: D (vòng 1) · Ngày: _(điền)_
+## 1. Lớp cốt lõi (4 lớp) và lý do
 
-## 1. Lớp nhãn được chọn (4–5 lớp) và lý do
+Dùng cả 4 lớp cho hai vòng trên các clip phải nộp. Chỉ gán phần tử đường, không gán xe, người.
 
-> Gợi ý khởi đầu theo yêu cầu 4 loại cảnh bắt buộc; nhóm xác nhận lại sau khi xem contact sheet.
-
-| Lớp | Kiểu vẽ | Thuộc tính bắt buộc (theo Road v2.0) | Lý do chọn (có số liệu) |
-|---|---|---|---|
-| `lane` | polyline | _(điền)_ | _vd: x/10 clip có vạch rõ_ |
-| `drivable` | polygon | _(điền)_ | _vd: x/10 clip là hẻm không vạch_ |
-| `traffic_light` | hộp chữ nhật | color _(điền thêm)_ | _vd: x/10 clip giao lộ có đèn_ |
-| `traffic_sign` | hộp chữ nhật | nhóm biển _(điền)_ | _vd: x/10 clip nhiều biển_ |
-| `crosswalk` | _(điền)_ | _(điền)_ | |
-
-Các lớp không gán trong v0: _(liệt kê + lý do)_. Không gán xe máy, ô tô, xe tải, xe buýt, người đi bộ, người đi xe đạp; khi chúng che phần tử đường thì đánh dấu phần tử đó **occluded**.
+| Lớp | Kiểu | Thuộc tính bắt buộc |
+|---|---|---|
+| drivable | polygon | occluded (true hoặc false, mặc định false). |
+| crosswalk | polygon | occluded (true hoặc false, mặc định false). |
+| traffic_light | rectangle | color (green, red, yellow, off, unknown), mặc định green. occluded (true hoặc false, mặc định false). |
+| traffic_sign | rectangle | sign_group (prohibition, danger, mandatory, indication, auxiliary, other), mặc định prohibition. occluded (true hoặc false, mặc định false). |
 
 ## 2. Năm quy tắc quan trọng nhất cho video
 
-1. **Giữ ID**: _(vật còn trong cảnh giữ nguyên ID suốt clip; …)_
-2. **Bị xe máy che**: _(che tối đa __ frame và chắc là cùng vạch → giữ ID cũ + occluded; không chắc → mở track mới + ghi edge-case log)_
-3. **Kết thúc track**: _(khi vật ra khỏi hình hoặc …)_
-4. **Mở track mới**: _(khi …)_
-5. **Đổi thuộc tính theo thời gian**: _(chỉ đổi tại frame đèn đổi màu thật; không để màu nhảy qua lại giữa hai frame liền nhau)_
+1. **[R-TRK-01] ID ổn định**. Khi cùng một phần tử đường còn trong khung hình, thì track phải giữ nguyên ID qua các frame, đạt 0 lần đổi ID cho vật đó.  
 
-## 3. Vùng không gán
+2. **[R-TRK-02] Khi bị che**. Khi vật bị che một phần, thì occluded phải là true từ frame đầu bị che và trở về false ngay khi hết che. Giữ ID nếu xác định được cùng vật, đạt 0 frame sai trạng thái.  
 
-- Chữ giờ, tốc độ, toạ độ GPS in trên hình
-- Nắp capo
-- Vết bẩn trên kính
-- _(bổ sung từ lỗi dữ liệu loại D)_
+3. **[R-TRK-03] Kết thúc track**. Khi vật ra khỏi khung hình, thì phải bật Outside ở frame đầu tiên vật vắng mặt, đạt 0 frame gán thừa và không mất frame cuối còn thấy vật.  
 
-## 4. Ca còn chưa rõ
+4. **[R-TRK-04] Bắt đầu track mới**. Khi một vật mới xuất hiện, thì phải mở một track riêng ở frame đầu nhận diện được vật, đạt đúng 1 ID cho mỗi vật và 0 frame trễ.  
 
-- _(liệt kê, đồng bộ với `edge_cases.csv`)_
+5. **[R-LIGHT-05] Thuộc tính đổi theo thời gian**. Khi đèn đổi màu thật, thì color phải đổi đúng tại frame đầu hiển thị màu mới và giữ nguyên ID, đạt 0 frame trễ và 0 lần đổi màu giả.  
+
+## 3. Ca chưa rõ (để ngỏ, ghi vào edge_cases.csv)
+
+- Khi hẻm không có bó vỉa, lấy mép tường hay rãnh thoát nước làm biên drivable?
+- Khi xe che kín phần giữa crosswalk, dựa vào đâu để nối hai phần vạch còn thấy?
+- Khi đèn bị lóa, dấu hiệu nào đủ để chọn off thay cho unknown?
+- Khi thấy mặt biển nhưng không đọc được nội dung, xử lý sign_group thế nào nếu không có unknown?

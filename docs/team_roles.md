@@ -7,9 +7,9 @@
 | Mã | Họ tên | MSV | Vòng 1 | Vòng 2 |
 |---|---|---|---|---|
 | A | Nguyễn Xuân Khánh (trưởng nhóm) | 2A202603075 | Phụ trách dữ liệu, gán nhãn ann1 | Reviewer, chốt team-gold và quyết định QC |
-| B | _Điền tên_ | _Điền MSV_ | Quản lý CVAT, gán nhãn ann2 | Giữ guideline v1, tính đồng thuận và tổng hợp QC |
-| C | _Điền tên_ | _Điền MSV_ | Reviewer, kiểm chéo và ghi ca khó | Sửa độc lập bản ann1, bàn giao cho A |
-| D | _Điền tên_ | _Điền MSV_ | Giữ guideline v0, gửi form và cập nhật v1 | Sửa độc lập bản ann2, tổng hợp slide và gói nộp |
+| B | Trương Thành Đức | 2A202603034 | Quản lý CVAT, gán nhãn ann2 | Giữ guideline v1, tính đồng thuận và tổng hợp QC |
+| C | Huỳnh Nhật Quang | 2A202603113 | Reviewer, kiểm chéo và ghi ca khó | Sửa độc lập bản ann1, bàn giao cho A |
+| D | Võ Khắc Xuân Nguyên | 2A202503122 | Giữ guideline v0, gửi form và cập nhật v1 | Sửa độc lập bản ann2, tổng hợp slide và gói nộp |
 
 ## Trước buổi học
 
