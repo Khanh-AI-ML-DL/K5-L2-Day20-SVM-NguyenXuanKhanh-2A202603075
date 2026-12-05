@@ -4,13 +4,13 @@ So sánh 2 clip chung (overlap): `c01` (`giao_lo`, ban ngày, 20 frame) và `c02
 
 | Vòng | Bản ann1 | Bản ann2 | Người tính | Thư mục / File XML |
 |---|---|---|---|---|
-| v0 | A · Nguyễn Xuân Khánh | B · Trương Thành Đức | A | [`v0`](cvat_export/v0/) (`team45_c01_Khanh.zip` vs `team45_c01_duc.zip`; `team45_c02_Khanh.zip` vs `team45_c02_duc.zip`) |
-| v1 | C · Huỳnh Nhật Quang (sửa bản A) | D · Võ Khắc Xuân Nguyên (sửa bản B) | C | [`v1`](cvat_export/v1/) (`team45_c01_ann1.zip` vs `team45_c01_ann2.zip`; `team45_c02_ann1.zip` vs `team45_c02_ann2.zip`) |
+| v0 | A · Nguyễn Xuân Khánh | B · Trương Thành Đức | A | [`v0`](cvat_export/v0/) (`team45_c01_Khanh.xml` vs `team45_c01_duc.xml`; `team45_c02_Khanh.xml` vs `team45_c02_duc.xml`) |
+| v1 | C · Huỳnh Nhật Quang (sửa bản A) | D · Võ Khắc Xuân Nguyên (sửa bản B) | C | [`v1`](cvat_export/v1/) (`team45_c01_ann1.xml` vs `team45_c01_ann2.xml`; `team45_c02_ann1.xml` vs `team45_c02_ann2.xml`) |
 
 Tính hai vòng trên cùng 2 clip (`c01`, `c02`), cùng ngưỡng và cùng cách lấy mẫu. Người sửa thay đổi giữa hai vòng (A/B → C/D) nên cần nêu hạn chế này khi so sánh v0 → v1. Tách riêng kết quả so với [`team-gold`](cvat_export/team-gold/).
 
 - **Ngưỡng**: IoU ≥ 0,5 · lệch vạch ≤ 5 px (N/A vì nhóm chỉ dùng 4 lớp, không dùng `lane`) · Cohen's kappa ≥ 0,8 tốt / < 0,6 bắt buộc sửa quy tắc.
-- **Công cụ đo**: `scripts/iaa_check.py` do nhóm tự viết (đề mục 11: lớp không phát script). Cùng script, cùng ngưỡng cho cả v0 (2 cặp zip trong `v0/`) và v1 (2 cặp zip trong `v1/`).
+- **Công cụ đo**: `scripts/iaa_check.py` do nhóm tự viết (đề mục 11: lớp không phát script). Cùng script, cùng ngưỡng cho cả v0 (2 cặp XML trong `v0/`) và v1 (2 cặp XML trong `v1/`).
 
 ## Kiểm tra cặp XML và thứ tự frame (v0)
 
@@ -42,7 +42,7 @@ Tính hai vòng trên cùng 2 clip (`c01`, `c02`), cùng ngưỡng và cùng cá
 
 ## Chi tiết từng clip (v0)
 
-### Clip `c01` (`team45_c01_Khanh.zip`: 28 track / 254 hình vs `team45_c01_duc.zip`: 15 track / 201 hình)
+### Clip `c01` (`team45_c01_Khanh.xml`: 28 track / 254 hình vs `team45_c01_duc.xml`: 15 track / 201 hình)
 
 | Lớp | ann1 | ann2 | Khớp (TP) | Chỉ ann1 (FN) | Chỉ ann2 (FP) | F1 | Frame lệch nhiều nhất (`f001..f020`) |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -56,7 +56,7 @@ Tính hai vòng trên cùng 2 clip (`c01`, `c02`), cùng ngưỡng và cùng cá
 - **ID switch (`c01`)**: `ann1→ann2` = **1** (`ann1#12` `traffic_light`: frame 16 khớp `ann2#2`, frame 18 chuyển sang `ann2#3`); `ann2→ann1` = **3** (`ann2#3` `traffic_light`: frame 17→18 đổi `ann1#10 → ann1#12`; `ann2#14` `traffic_sign`: frame 0→1→3 đổi `ann1#16 → ann1#22 → ann1#24`).
 - **Flicker (`c01`)**: `ann1` có **11** lần flicker `color` (`t7`: 4, `t9`: 2, `t12`: 3, `t13`: 2 — toàn bộ là dao động `green ↔ unknown`); `ann2` có **0** lần.
 
-### Clip `c02` (`team45_c02_Khanh.zip`: 24 track / 290 hình vs `team45_c02_duc.zip`: 13 track / 228 hình)
+### Clip `c02` (`team45_c02_Khanh.xml`: 24 track / 290 hình vs `team45_c02_duc.xml`: 13 track / 228 hình)
 
 | Lớp | ann1 | ann2 | Khớp (TP) | Chỉ ann1 (FN) | Chỉ ann2 (FP) | F1 | Frame lệch nhiều nhất (`f001..f020`) |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -104,11 +104,11 @@ Chạy lệnh:
 
 ```bash
 V=submission/cvat_export/v1
-python scripts/iaa_check.py $V/team45_c01_ann1.zip $V/team45_c01_ann2.zip \
-                            $V/team45_c02_ann1.zip $V/team45_c02_ann2.zip
+python scripts/iaa_check.py $V/team45_c01_ann1.xml $V/team45_c01_ann2.xml \
+                            $V/team45_c02_ann1.xml $V/team45_c02_ann2.xml
 ```
 
-### Clip `c01` (`team45_c01_ann1.zip`: 19 track / 228 hình vs `team45_c01_ann2.zip`: 15 track / 201 hình)
+### Clip `c01` (`team45_c01_ann1.xml`: 19 track / 228 hình vs `team45_c01_ann2.xml`: 15 track / 201 hình)
 
 | Lớp | ann1 | ann2 | Khớp (TP) | Chỉ ann1 (FN) | Chỉ ann2 (FP) | F1 | Frame lệch nhiều nhất (`f001..f020`) |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -122,7 +122,7 @@ python scripts/iaa_check.py $V/team45_c01_ann1.zip $V/team45_c01_ann2.zip \
 - **ID switch (`c01`)**: `ann1→ann2` = **1**, `ann2→ann1` = **2**.
 - **Flicker (`c01`)**: **0** ở cả 2 bản (`occluded`, `color`, `sign_group`).
 
-### Clip `c02` (`team45_c02_ann1.zip`: 18 track / 269 hình vs `team45_c02_ann2.zip`: 11 track / 220 hình)
+### Clip `c02` (`team45_c02_ann1.xml`: 18 track / 269 hình vs `team45_c02_ann2.xml`: 11 track / 220 hình)
 
 | Lớp | ann1 | ann2 | Khớp (TP) | Chỉ ann1 (FN) | Chỉ ann2 (FP) | F1 | Frame lệch nhiều nhất (`f001..f020`) |
 |---|---:|---:|---:|---:|---:|---:|---|

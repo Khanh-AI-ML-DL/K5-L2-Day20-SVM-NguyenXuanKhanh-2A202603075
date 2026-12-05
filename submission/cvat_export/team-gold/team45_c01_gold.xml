@@ -8,6 +8,10 @@
       <mode>interpolation</mode>
       <start_frame>0</start_frame>
       <stop_frame>19</stop_frame>
+      <owner>
+        <username>khanh</username>
+        <email />
+      </owner>
       <labels>
         <label>
           <name>drivable</name>
